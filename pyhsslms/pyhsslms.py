@@ -714,6 +714,8 @@ class LmsPublicKey(object):
         lms_sig = LmsSignature.deserialize(sig)
         if lms_sig.type != self.lms_type:
             return False
+        if lms_sig.lmots_type != self.lmots_type:
+            return False
         if len(lms_sig.path) != h:
             return False
         if lms_sig.q > 2**h:
@@ -743,7 +745,7 @@ class LmsPublicKey(object):
         lmots_type = buffer[4:8]
         if lmots_type not in lmots_params:
             raise ValueError(err_unknown_typecode, toHex(lmots_type))
-        if len(buffer) < 8+LenI+m:
+        if len(buffer) != 8+LenI+m:
             raise ValueError(err_bad_length, str(len(buffer)))
         I = buffer[8:8+LenI]
         K = buffer[8+LenI:8+LenI+m]

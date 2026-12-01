@@ -268,6 +268,76 @@ class TestLMS(unittest.TestCase):
         self.assertTrue(pub.type == pub2.type)
         self.assertTrue(pub.prettyPrint() == pub2.prettyPrint())
 
+    # RFC 8554, Appendix F, Test Case 1: the top-level LMS public key and
+    # the first LMS signature, which covers the level 1 public key.
+    def tc1(self):
+        pk = fromHex('0000000500000004' + \
+                     '61a5d57d37f5e46bfb7520806b07a1b850650e3b' + \
+                     '31fe4a773ea29a07f09cf2ea30e579f0df58ef8e298da0434cb2b878')
+        m = fromHex('0000000500000004d2f14ff6346af964569f7d6cb880a1b66c5004917da6eafe' +
+                    '4d9ef6c6407b3db0e5485b122d9ebe15cda93cfec582d7ab')
+        x = fromHex('0000000500000004d32b56671d7eb98833c49b433c272586bc4a1c8a8970528f' +
+                    'fa04b966f9426eb9965a25bfd37f196b9073f3d4a232feb69128ec45146f8629' +
+                    '2f9dff9610a7bf95a64c7f60f6261a62043f86c70324b7707f5b4a8a6e19c114' +
+                    'c7be866d488778a0e05fd5c6509a6e61d559cf1a77a970de927d60c70d3de31a' +
+                    '7fa0100994e162a2582e8ff1b10cd99d4e8e413ef469559f7d7ed12c838342f9' +
+                    'b9c96b83a4943d1681d84b15357ff48ca579f19f5e71f18466f2bbef4bf660c2' +
+                    '518eb20de2f66e3b14784269d7d876f5d35d3fbfc7039a462c716bb9f6891a7f' +
+                    '41ad133e9e1f6d9560b960e7777c52f060492f2d7c660e1471e07e7265556203' +
+                    '5abc9a701b473ecbc3943c6b9c4f2405a3cb8bf8a691ca51d3f6ad2f428bab6f' +
+                    '3a30f55dd9625563f0a75ee390e385e3ae0b906961ecf41ae073a0590c2eb620' +
+                    '4f44831c26dd768c35b167b28ce8dc988a3748255230cef99ebf14e730632f27' +
+                    '414489808afab1d1e783ed04516de012498682212b07810579b250365941bcc9' +
+                    '8142da13609e9768aaf65de7620dabec29eb82a17fde35af15ad238c73f81bdb' +
+                    '8dec2fc0e7f932701099762b37f43c4a3c20010a3d72e2f606be108d310e639f' +
+                    '09ce7286800d9ef8a1a40281cc5a7ea98d2adc7c7400c2fe5a101552df4e3ccc' +
+                    'fd0cbf2ddf5dc6779cbbc68fee0c3efe4ec22b83a2caa3e48e0809a0a750b73c' +
+                    'cdcf3c79e6580c154f8a58f7f24335eec5c5eb5e0cf01dcf4439424095fceb07' +
+                    '7f66ded5bec73b27c5b9f64a2a9af2f07c05e99e5cf80f00252e39db32f6c196' +
+                    '74f190c9fbc506d826857713afd2ca6bb85cd8c107347552f30575a5417816ab' +
+                    '4db3f603f2df56fbc413e7d0acd8bdd81352b2471fc1bc4f1ef296fea1220403' +
+                    '466b1afe78b94f7ecf7cc62fb92be14f18c2192384ebceaf8801afdf947f698c' +
+                    'e9c6ceb696ed70e9e87b0144417e8d7baf25eb5f70f09f016fc925b4db048ab8' +
+                    'd8cb2a661ce3b57ada67571f5dd546fc22cb1f97e0ebd1a65926b1234fd04f17' +
+                    '1cf469c76b884cf3115cce6f792cc84e36da58960c5f1d760f32c12faef477e9' +
+                    '4c92eb75625b6a371efc72d60ca5e908b3a7dd69fef0249150e3eebdfed39cbd' +
+                    'c3ce9704882a2072c75e13527b7a581a556168783dc1e97545e31865ddc46b3c' +
+                    '957835da252bb7328d3ee2062445dfb85ef8c35f8e1f3371af34023cef626e0a' +
+                    'f1e0bc017351aae2ab8f5c612ead0b729a1d059d02bfe18efa971b7300e88236' +
+                    '0a93b025ff97e9e0eec0f3f3f13039a17f88b0cf808f488431606cb13f9241f4' +
+                    '0f44e537d302c64a4f1f4ab949b9feefadcb71ab50ef27d6d6ca8510f150c85f' +
+                    'b525bf25703df7209b6066f09c37280d59128d2f0f637c7d7d7fad4ed1c1ea04' +
+                    'e628d221e3d8db77b7c878c9411cafc5071a34a00f4cf07738912753dfce48f0' +
+                    '7576f0d4f94f42c6d76f7ce973e9367095ba7e9a3649b7f461d9f9ac1332a4d1' +
+                    '044c96aefee67676401b64457c54d65fef6500c59cdfb69af7b6dddfcb0f0862' +
+                    '78dd8ad0686078dfb0f3f79cd893d314168648499898fbc0ced5f95b74e8ff14' +
+                    'd735cdea968bee7400000005d8b8112f9200a5e50c4a262165bd342cd800b849' +
+                    '6810bc716277435ac376728d129ac6eda839a6f357b5a04387c5ce97382a78f2' +
+                    'a4372917eefcbf93f63bb59112f5dbe400bd49e4501e859f885bf0736e90a509' +
+                    'b30a26bfac8c17b5991c157eb5971115aa39efd8d564a6b90282c3168af2d30e' +
+                    'f89d51bf14654510a12b8a144cca1848cf7da59cc2b3d9d0692dd2a20ba38634' +
+                    '80e25b1b85ee860c62bf5136')
+        return pk, m, x
+
+    def testRfc8554Tc1(self):
+        pk, msg, sig = self.tc1()
+        pub = pyhsslms.LmsPublicKey.deserialize(pk)
+        self.assertTrue(pub.verify(msg, sig))
+
+    def testPublicKeyLmotsTypeMismatch(self):
+        pk, msg, sig = self.tc1()
+        for lmots_type in ['00000003', '00000002', '00000001']:
+            bad = pk[0:4] + fromHex(lmots_type) + pk[8:]
+            pub = pyhsslms.LmsPublicKey.deserialize(bad)
+            self.assertFalse(pub.verify(msg, sig))
+
+    def testPublicKeyTrailingBytes(self):
+        pk, msg, sig = self.tc1()
+        with self.assertRaises(ValueError):
+            pyhsslms.LmsPublicKey.deserialize(pk + b'\x00')
+        with self.assertRaises(ValueError):
+            pyhsslms.LmsPublicKey.deserialize(pk[:-1])
+
 
 class TestHSS(unittest.TestCase):
 
