@@ -4,3 +4,7 @@ requires = [
     "wheel"
 ]
 build-backend = "setuptools.build_meta"
+
+[project.urls]
+Homepage = "https://github.com/russhousley/pyhsslms"
+Issues = "https://github.com/russhousley/pyhsslms/issues"
