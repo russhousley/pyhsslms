@@ -1,10 +1,35 @@
 [build-system]
-requires = [
-    "setuptools>=42",
-    "wheel"
-]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
-[project.urls]
-Homepage = "https://github.com/russhousley/pyhsslms"
-Issues = "https://github.com/russhousley/pyhsslms/issues"
+[project]
+name = "pyhsslms"
+version = "2.0.1"
+description = "HSS/LMS Digital Signatures"
+requires-python = ">=3.5"
+license = "BSD-3-Clause"
+license-files = ["LICENSE.txt"]
+readme = {file = "README.md", content-type = "text/markdown"}
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Natural Language :: English",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.5",
+  "Programming Language :: Python :: 3.6",
+  "Programming Language :: Python :: 3.7",
+  "Programming Language :: Python :: 3.8",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Topic :: Security :: Cryptography"
+]
+
+[project. scripts]
+hsslms = "pyhsslms.hsslms:main"
