@@ -38,7 +38,7 @@
 
 from sys import version_info
 
-if version_info[0] <= 2 or (version_info[0] == 3 and version_info[1] < 6):
+if version_info[0] == 3 and version_info[1] < 6:
     from Cryptodome.Hash import SHAKE256
 
     class crypto_hash_shake256():
@@ -58,22 +58,7 @@ if version_info[0] <= 2 or (version_info[0] == 3 and version_info[1] < 6):
 
 
 if version_info[0] <= 2:
-    import os
-    import struct
-    import binascii
-    
-    u32 = lambda i: struct.pack('>I', i)
-    u16 = lambda i: struct.pack('>H', i)
-    u8 = chr
-    fromHex = binascii.unhexlify
-    toHex = binascii.hexlify
-    toBytes = lambda x: x
-    randBytes = os.urandom
-    int32 = lambda x: struct.unpack('>L', x)[0]
-    charNum = ord
-    shake256 = crypto_hash_shake256
-    NoFileError = IOError
-    FoundFileError = IOError
+    raise RuntimeError("Unsupported python version")
 
 elif version_info[0] == 3 and version_info[1] < 6:
     import os
